@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber DZ | Réservation en ligne</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #191919;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(#0009, #000b),
+            url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #d4af37;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #d4af37;
+            color: #111;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .services {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .services h2 {
+            color: #d4af37;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: #222;
+            padding: 30px;
+            border-radius: 10px;
+            width: 220px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #191919;
+            color: #aaa;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BARBER DZ</div>
+    <nav>
+        <a href="#">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Trouvez votre <span>coiffeur</span></h1>
+    <p>Réservez votre rendez-vous facilement et rapidement.</p>
+    <button onclick="alert('Bienvenue sur Barber DZ !')">
+        Réserver maintenant
+    </button>
+</section>
+
+<section class="services" id="services">
+    <h2>Nos services</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Coupe</h3>
+            <p>Une coupe selon votre style.</p>
+        </div>
+
+        <div class="card">
+            <h3>Barbe</h3>
+            <p>Un entretien professionnel.</p>
+        </div>
+
+        <div class="card">
+            <h3>Coiffure</h3>
+            <p>Votre style, votre choix.</p>
+        </div>
+    </div>
+</section>
+
+<footer id="contact">
+    <p>© 2026 Barber DZ - Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
