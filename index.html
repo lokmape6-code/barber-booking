@@ -1,169 +1,362 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barber DZ | Réservation en ligne</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barber DZ - Réservation en ligne</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #111;
-            color: white;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 8%;
-            background: #191919;
-        }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #191919;
+    border-bottom: 1px solid #333;
+}
 
-        .logo {
-            font-size: 27px;
-            font-weight: bold;
-            color: #d4af37;
-        }
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #d4af37;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
 
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 30px;
-            background: linear-gradient(#0009, #000b),
-            url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600');
-            background-size: cover;
-            background-position: center;
-        }
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+}
 
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
+nav a:hover {
+    color: #d4af37;
+}
 
-        .hero h1 span {
-            color: #d4af37;
-        }
+.lang-btn {
+    background: #d4af37;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        .hero p {
-            font-size: 19px;
-            margin-bottom: 30px;
-        }
+.hero {
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px 20px;
+    background:
+    linear-gradient(#0009,#000b),
+    url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600");
+    background-size: cover;
+    background-position: center;
+}
 
-        button {
-            background: #d4af37;
-            color: #111;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.hero h1 {
+    font-size: 52px;
+    margin-bottom: 22px;
+}
 
-        .services {
-            padding: 55px 8%;
-            text-align: center;
-        }
+.hero h1 span {
+    color: #d4af37;
+}
 
-        .services h2 {
-            color: #d4af37;
-            margin-bottom: 25px;
-        }
+.hero p {
+    font-size: 19px;
+    color: #ddd;
+    margin-bottom: 30px;
+}
 
-        .cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
+.main-btn {
+    background: #d4af37;
+    color: #111;
+    padding: 16px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
 
-        .card {
-            background: #222;
-            padding: 30px;
-            border-radius: 10px;
-            width: 220px;
-        }
+.main-btn:hover {
+    background: #f1d36c;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #191919;
-            color: #aaa;
-        }
+.section {
+    padding: 70px 8%;
+    text-align: center;
+}
 
-        @media(max-width: 600px) {
-            .hero h1 {
-                font-size: 34px;
-            }
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-        }
-    </style>
+.section h2 {
+    color: #d4af37;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #bbb;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.card {
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 30px 22px;
+    width: 260px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+}
+
+.card .symbol {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.steps {
+    background: #191919;
+}
+
+.cta {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.cta h2 {
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #191919;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    border-top: 1px solid #333;
+}
+
+body[dir="rtl"] {
+    font-family: Arial, sans-serif;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
     <div class="logo">BARBER DZ</div>
+
     <nav>
-        <a href="#">Accueil</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+        <a href="#home" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+        <a href="#services" data-fr="Services" data-ar="الخدمات">Services</a>
+        <a href="#how" data-fr="Comment ça marche" data-ar="كيف يعمل">Comment ça marche</a>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">
+            العربية
+        </button>
     </nav>
 </header>
 
-<section class="hero">
-    <h1>Trouvez votre <span>coiffeur</span></h1>
-    <p>Réservez votre rendez-vous facilement et rapidement.</p>
-    <button onclick="alert('Bienvenue sur Barber DZ !')">
-        Réserver maintenant
-    </button>
+<section class="hero" id="home">
+    <h1 data-fr="Trouvez votre <span>coiffeur</span>"
+        data-ar="اعثر على <span>حلاقك</span>">
+        Trouvez votre <span>coiffeur</span>
+    </h1>
+
+    <p data-fr="Réservez votre rendez-vous facilement et rapidement."
+       data-ar="احجز موعدك بسهولة وسرعة وفي الوقت الذي يناسبك.">
+       Réservez votre rendez-vous facilement et rapidement.
+    </p>
+
+    <a href="#services" class="main-btn"
+       data-fr="Découvrir les services"
+       data-ar="اكتشف الخدمات">
+       Découvrir les services
+    </a>
 </section>
 
-<section class="services" id="services">
-    <h2>Nos services</h2>
+<section class="section" id="services">
+    <h2 data-fr="Nos services" data-ar="خدماتنا">Nos services</h2>
+
+    <p class="subtitle"
+       data-fr="Tout ce dont vous avez besoin pour votre style."
+       data-ar="كل ما تحتاجه للاهتمام بمظهرك.">
+       Tout ce dont vous avez besoin pour votre style.
+    </p>
 
     <div class="cards">
         <div class="card">
-            <h3>Coupe</h3>
-            <p>Une coupe selon votre style.</p>
+            <div class="symbol">✂️</div>
+            <h3 data-fr="Coupe de cheveux" data-ar="قص الشعر">Coupe de cheveux</h3>
+            <p data-fr="Choisissez votre style préféré."
+               data-ar="اختر قصة الشعر التي تناسبك.">
+               Choisissez votre style préféré.
+            </p>
         </div>
 
         <div class="card">
-            <h3>Barbe</h3>
-            <p>Un entretien professionnel.</p>
+            <div class="symbol">🧔</div>
+            <h3 data-fr="Taille de barbe" data-ar="حلاقة اللحية">Taille de barbe</h3>
+            <p data-fr="Un look propre et élégant."
+               data-ar="مظهر أنيق ومرتب.">
+               Un look propre et élégant.
+            </p>
         </div>
 
         <div class="card">
-            <h3>Coiffure</h3>
-            <p>Votre style, votre choix.</p>
+            <div class="symbol">💈</div>
+            <h3 data-fr="Coiffure" data-ar="تصفيف الشعر">Coiffure</h3>
+            <p data-fr="Prenez soin de votre apparence."
+               data-ar="اعتنِ بمظهرك وأناقتك.">
+               Prenez soin de votre apparence.
+            </p>
         </div>
     </div>
 </section>
 
-<footer id="contact">
-    <p>© 2026 Barber DZ - Tous droits réservés</p>
+<section class="section steps" id="how">
+    <h2 data-fr="Comment ça marche ?" data-ar="كيف يعمل الموقع؟">
+        Comment ça marche ?
+    </h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="symbol">1️⃣</div>
+            <h3 data-fr="Choisissez un coiffeur" data-ar="اختر حلاقاً">
+                Choisissez un coiffeur
+            </h3>
+            <p data-fr="Trouvez un coiffeur près de chez vous."
+               data-ar="ابحث عن حلاق قريب منك.">
+               Trouvez un coiffeur près de chez vous.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">2️⃣</div>
+            <h3 data-fr="Choisissez une date" data-ar="اختر التاريخ">
+                Choisissez une date
+            </h3>
+            <p data-fr="Sélectionnez le jour et l'heure."
+               data-ar="حدد اليوم والساعة المناسبة.">
+               Sélectionnez le jour et l'heure.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">3️⃣</div>
+            <h3 data-fr="Confirmez votre réservation" data-ar="أكد حجزك">
+                Confirmez votre réservation
+            </h3>
+            <p data-fr="Votre rendez-vous sera prêt !"
+               data-ar="موعدك سيكون جاهزاً!">
+               Votre rendez-vous sera prêt !
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2 data-fr="Vous êtes coiffeur ?" data-ar="هل أنت حلاق؟">
+        Vous êtes coiffeur ?
+    </h2>
+
+    <p class="subtitle"
+       data-fr="Rejoignez Barber DZ et organisez vos rendez-vous."
+       data-ar="انضم إلى Barber DZ ونظم مواعيد زبائنك.">
+       Rejoignez Barber DZ et organisez vos rendez-vous.
+    </p>
+
+    <a href="mailto:contact@barberdz.com" class="main-btn"
+       data-fr="Nous contacter"
+       data-ar="اتصل بنا">
+       Nous contacter
+    </a>
+</section>
+
+<footer>
+    © 2026 BARBER DZ - Tous droits réservés
 </footer>
+
+<script>
+let currentLanguage = "fr";
+
+function toggleLanguage() {
+    currentLanguage = currentLanguage === "fr" ? "ar" : "fr";
+
+    document.documentElement.lang = currentLanguage;
+    document.body.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-fr]").forEach(element => {
+        element.innerHTML = element.getAttribute("data-" + currentLanguage);
+    });
+
+    document.getElementById("langBtn").textContent =
+        currentLanguage === "fr" ? "العربية" : "Français";
+}
+</script>
 
 </body>
 </html>
